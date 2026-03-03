@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">🌿 Le <span>Jardin</span> Frais</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="#products">Produits</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">À Propos</a></li>
+      </ul>
+      <ul class="navbar-nav align-items-center gap-2">
+        <li class="nav-item">
+          <a class="nav-link" href="#" id="admin-toggle-btn">
+            <i class="fas fa-lock me-1"></i>Admin
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" id="cart-btn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+            <i class="fas fa-basket-shopping me-1"></i>Panier
+            <span id="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <h1 class="mb-3">Des légumes <span>frais</span>,<br/>livrés à votre porte</h1>
+        <p class="mb-4">Sélectionnés chaque matin du marché local. Bio, savoureux, et cueillis à la main pour vous.</p>
+        <a href="#products" class="btn btn-warning btn-lg rounded-pill fw-bold px-5">
+          <i class="fas fa-leaf me-2"></i>Voir les légumes
+        </a>
+      </div>
+      <div class="col-lg-5 text-center mt-4 mt-lg-0">
+        <div class="hero-emojis">🥕🥦🍅🥬🫑🧅</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" id="products">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <input type="text" id="search-input" class="form-control w-auto flex-grow-1" placeholder="🔍 Rechercher un légume..."/>
+      <div class="d-flex gap-2 flex-wrap" id="cat-filters">
+        <button class="cat-btn active" data-cat="all">Tous</button>
+        <button class="cat-btn" data-cat="racine">🥕 Racines</button>
+        <button class="cat-btn" data-cat="feuille">🥬 Feuilles</button>
+        <button class="cat-btn" data-cat="fruit">🍅 Fruits</button>
+        <button class="cat-btn" data-cat="bulbe">🧅 Bulbes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS SECTION -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="section-title">Nos Légumes du Jour</h2>
+    <p class="text-muted mb-4">Fraîcheur garantie – récoltés ce matin</p>
+    <div class="row g-4" id="products-grid">
+      <!-- Products injected by JS -->
+    </div>
+    <p id="no-results" class="text-center text-muted mt-5 hidden">Aucun légume trouvé 😔</p>
+  </div>
+</section>
+
+<!-- BLOG / CONSEILS SECTION -->
+<section id="blog" class="py-5">
+  <div class="container">
+    <h2 class="section-title text-center mb-4">Blog & Conseils Nutritionnels</h2>
+    <div class="row g-4" id="blog-grid">
+      <!-- Articles injectés via JS -->
+    </div>
+    <p id="no-blog" class="text-center text-muted mt-5 hidden">Aucun article pour le moment 😔</p>
+  </div>
+</section>
+
+<!-- ADMIN PANEL -->
+<section class="container" id="admin-section">
+  <div id="admin-panel">
+    <div class="admin-header">
+      <h2 class="section-title mb-0">⚙️ Panneau Administrateur</h2>
+      <button class="btn btn-outline-danger btn-sm" id="logout-btn"><i class="fas fa-sign-out-alt me-1"></i>Déconnexion</button>
+    </div>
+    <div class="mb-3 d-flex justify-content-end">
+      <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#productModal" id="add-product-btn">
+        <i class="fas fa-plus me-2"></i>Ajouter un produit
+      </button>
+    </div>
+    <div class="table-responsive">
+      <table class="table admin-table align-middle">
+        <thead>
+          <tr>
+            <th>Icône</th><th>Nom</th><th>Prix</th><th>Unité</th><th>Catégorie</th><th>Bio</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="admin-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="container">
+
+    <h1>🌿 Qui sommes-nous ?</h1>
+
+    <div class="about-content">
+      <div class="about-text">
+        <h2>Notre Histoire</h2>
+        <p>
+          Fondée en 2025, <strong>Le Jardin Frais</strong> est née de la passion pour 
+          l’agriculture naturelle et le désir d’offrir des produits frais, 
+          locaux et 100% biologiques aux familles.
+        </p>
+
+        <h2>Notre Mission</h2>
+        <p>
+          Nous nous engageons à promouvoir une alimentation saine, durable 
+          et accessible à tous, tout en soutenant les producteurs locaux.
+        </p>
+
+        <h2>Notre Engagement Bio</h2>
+        <p>
+          Tous nos légumes sont cultivés sans pesticides chimiques, 
+          dans le respect de l’environnement et des saisons.
+        </p>
+      </div>
+
+      <div class="about-image">
+        <img src="https://images.pexels.com/photos/2255935/pexels-photo-2255935.jpeg?w=800"
+             alt="Équipe agricole dans un champ bio">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-5" style="background: var(--green-pale);">
+  <div class="container text-center">
+    <h2 class="section-title">Pourquoi Le Jardin Frais ?</h2>
+    <p class="text-muted mb-5">Notre engagement envers la qualité et la fraîcheur</p>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="p-4"><div style="font-size:3rem">🌱</div><h5 class="mt-3">100% Bio</h5><p class="text-muted">Cultivés sans pesticides, certifiés biologiques</p></div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4"><div style="font-size:3rem">🚚</div><h5 class="mt-3">Livraison rapide</h5><p class="text-muted">Livraison le jour même dans votre ville</p></div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4"><div style="font-size:3rem">❤️</div><h5 class="mt-3">Circuit court</h5><p class="text-muted">Directement des producteurs locaux à vous</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="livraison">
+  <h2>🗺 Zone de livraison</h2>
+
+  <!-- Google Maps -->
+  <iframe 
+    src="https://www.google.com/maps?q=Dakar,Senegal&output=embed"
+    loading="lazy">
+  </iframe>
+
+  <button onclick="verifierZone()">Vérifier ma zone</button>
+  <p id="resultat"></p>
+
+  <h3>🚚 Mode de réception</h3>
+
+  <div class="options">
+    <label>
+      <input type="radio" name="mode" value="standard" checked>
+      Livraison standard
+    </label>
+
+    <label>
+      <input type="radio" name="mode" value="retrait">
+      Retrait en magasin
+    </label>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="brand mb-2">🌿 Le Jardin Frais</div>
+        <p>Des légumes frais, locaux et bio pour votre famille.</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h6 class="text-white mb-3">Contact</h6>
+        <p><i class="fab fa-whatsapp me-2 text-success"></i>+221 782453513</p>
+        <p><i class="fas fa-envelope me-2"></i>thickdiop6@gmail.com</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h6 class="text-white mb-3">Horaires</h6>
+        <p>Lun – Sam : 7h – 20h</p>
+        <p>Dimanche : 8h – 13h</p>
+      </div>
+    </div>
+    <hr style="border-color: rgba(255,255,255,0.1)"/>
+    <p class="text-center small mb-0">© 2026 Le Jardin Frais – Tous droits réservés</p>
+  </div>
+</footer>
+
+<!-- CART OFFCANVAS -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title"><i class="fas fa-basket-shopping me-2"></i>Votre Panier</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <div id="cart-empty" class="cart-empty">
+      <i class="fas fa-shopping-basket"></i>
+      <p>Votre panier est vide</p>
+      <small>Ajoutez des légumes frais !</small>
+    </div>
+    <div id="cart-content" class="hidden flex-column flex-grow-1 d-flex">
+      <div id="cart-items-list" class="flex-grow-1"></div>
+      <div class="mt-3">
+        <div class="cart-total mb-3">
+          <div class="total-label">Total de la commande</div>
+          <div class="total-amount" id="cart-total-display">0 FCFA</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Votre nom <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="customer-name" placeholder="Ex: Mamadou Diallo"/>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Adresse de livraison <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="customer-address" placeholder="Ex: Plateau, Dakar"/>
+        </div>
+        <button class="whatsapp-btn" id="whatsapp-order-btn">
+          <i class="fab fa-whatsapp fa-lg"></i>
+          Commander via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0" style="border-radius:20px">
+      <div class="modal-body p-0">
+        <div class="login-card mx-auto w-100">
+          <div class="text-center mb-4">
+            <div style="font-size:3rem">🔐</div>
+            <h3 class="mt-2" style="font-family: 'Playfair Display', serif; color: var(--green)">Espace Admin</h3>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Nom d'utilisateur</label>
+            <input type="text" class="form-control" id="login-user" placeholder="admin"/>
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Mot de passe</label>
+            <input type="password" class="form-control" id="login-pass" placeholder="••••••••"/>
+          </div>
+          <button class="btn w-100 py-2 fw-bold" style="background:var(--green);color:white;border-radius:12px" id="login-btn">
+            Se connecter
+          </button>
+          <p id="login-error" class="text-danger text-center mt-3 small hidden">Identifiants incorrects !</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL (Add/Edit) -->
+<div class="modal fade" id="productModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modal-title">Ajouter un produit</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-index" value="-1"/>
+        <div class="row g-3">
+          <div class="col-6">
+            <label class="form-label">Emoji 🥕</label>
+            <input type="text" class="form-control" id="p-emoji" placeholder="🥕" maxlength="2"/>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Nom</label>
+            <input type="text" class="form-control" id="p-name" placeholder="Carotte"/>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Prix (FCFA)</label>
+            <input type="number" class="form-control" id="p-price" placeholder="500"/>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Unité</label>
+            <input type="text" class="form-control" id="p-unit" placeholder="kg / botte / pièce"/>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Catégorie</label>
+            <select class="form-select" id="p-cat">
+              <option value="racine">Racines</option>
+              <option value="feuille">Feuilles</option>
+              <option value="fruit">Fruits</option>
+              <option value="bulbe">Bulbes</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label">Origine</label>
+            <input type="text" class="form-control" id="p-origin" placeholder="Casamance"/>
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="p-bio"/>
+              <label class="form-check-label fw-semibold" for="p-bio">🌱 Produit Bio</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-success" id="save-product-btn">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container">
+  <div id="main-toast" class="toast align-items-center" role="alert">
+    <div class="d-flex">
+      <div class="toast-body fw-semibold" id="toast-message">Ajouté au panier !</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+<!-- Bouton Admin -->
+<button id="admin-toggle-btn" class="btn btn-warning">Admin</button>
+
+<!-- Panel Admin -->
+<div id="admin-panel" style="display:none; margin-top:20px;">
+  <h3>Administration des produits</h3>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th>Nom</th>
+        <th>Prix</th>
+        <th>Unité</th>
+        <th>Catégorie</th>
+        <th>Bio</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="admin-table-body">
+      <!-- Contenu généré par JS -->
+    </tbody>
+  </table>
+  <button id="add-product-btn" class="btn btn-success">Ajouter un produit</button>
+  <button id="logout-btn" class="btn btn-danger">Se déconnecter</button>
+</div>
+
+<!-- Modal login -->
+<div class="modal" id="loginModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content p-3">
+      <h5>Connexion Admin</h5>
+      <input type="text" id="login-user" placeholder="Utilisateur" class="form-control mb-2">
+      <input type="password" id="login-pass" placeholder="Mot de passe" class="form-control mb-2">
+      <div id="login-error" class="text-danger hidden">Identifiants incorrects</div>
+      <button id="login-btn" class="btn btn-primary mt-2">Se connecter</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Ajouter / Modifier produit -->
+<div class="modal" id="productModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content p-3">
+      <h5 id="modal-title">Ajouter un produit</h5>
+      <input type="hidden" id="edit-index">
+      <input type="text" id="p-name" placeholder="Nom" class="form-control mb-2">
+      <input type="number" id="p-price" placeholder="Prix" class="form-control mb-2">
+      <input type="text" id="p-unit" placeholder="Unité" class="form-control mb-2">
+      <select id="p-cat" class="form-control mb-2">
+        <option value="racine">Racine</option>
+        <option value="feuille">Feuille</option>
+        <option value="fruit">Fruit</option>
+        <option value="bulbe">Bulbe</option>
+      </select>
+      <input type="text" id="p-origin" placeholder="Origine" class="form-control mb-2">
+      <input type="text" id="p-image" placeholder="URL Image" class="form-control mb-2">
+      <input type="file" id="p-image-file" class="form-control mb-2">
+      <img id="p-image-preview" src="" style="width:100px;display:none;margin-bottom:10px;">
+      <label><input type="checkbox" id="p-bio"> Bio</label>
+      <button id="save-product-btn" class="btn btn-success mt-2">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bouton Remonter -->
+<button id="scrollTopBtn" title="Remonter">⬆</button>
+
+<!-- APRÈS (correct) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
